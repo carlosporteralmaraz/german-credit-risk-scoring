@@ -89,7 +89,7 @@ setwd("part1_pca");              source("part1_PCA_code.R")
 setwd("../part2_MDS_DB-models"); source("part2_MDS_DB-models_code.R")
 ```
 
-Part 2 takes several minutes because of the jackknife. On the first run it also fits the DB-GLMs and saves them as `.rds` files, which can take about an hour on a single core.
+> **Note:** the first run of Part 2 is slow. The fitted DB-GLMs (`fits_gower.rds` and `fits_relms.rds`) are too large to include in this repository, so the script fits them from scratch (14 models, about an hour on a single core) and saves them locally. Later runs load these files and skip the fitting, although the jackknife still takes several minutes.
 
 ## Limitations
 
