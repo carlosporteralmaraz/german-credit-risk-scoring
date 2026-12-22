@@ -20,9 +20,9 @@ Master in Statistics for Data Science, Universidad Carlos III de Madrid
 
 *Positive class: bad payer. Cut-off 0.5.*
 
-![ROC curves on the test sample](figures/roc_test.png)
+![ROC curves on the test sample](part2_MDS_DB/figures_part2/roc_test.png)
 
-![Mean cost per applicant by cut-off](figures/corte_coste.png)
+![Mean cost per applicant by cut-off](part2_MDS_DB/figures_part2/corte_coste.png)
 
 ## Data
 
@@ -41,7 +41,7 @@ PCA on the six quantitative variables, using the correlation matrix.
 - Leave-one-out analysis shows a very stable representation.
 - PCA does not separate good from bad payers.
 
-![PCA biplot](figures/fig_scores.png)
+![PCA biplot](part1_PCA/figures_part1/fig_scores.png)
 
 ## Part 2: MDS and distance-based models
 
@@ -51,26 +51,31 @@ PCA on the six quantitative variables, using the correlation matrix.
 - **DB-GLM** with a logit link, with the effective rank chosen by GCV.
 - **Cut-off selection** with the Kolmogorov–Smirnov statistic and misclassification costs.
 
-![Gower vs. RelMS](figures/mds_gower_relms.png)
+![Gower vs. RelMS](part2_MDS_DB/figures_part2/mds_gower_relms.png)
 
-![Effect of outliers on each metric](figures/mds_contam.png)
+![Effect of outliers on each metric](part2_MDS_DB/figures_part2/mds_contam.png)
 
-![Training ROC curves and K-S cut-offs](figures/corte_ks_roc.png)
+![Training ROC curves and K-S cut-offs](part2_MDS_DB/figures_part2/corte_ks_roc.png)
 
 ## Repository structure
 
 ```
-├── task1_code.R            # Part 1: description and PCA
-├── task2_code.R            # Part 2: MDS, DB-GLM and cut-off selection
-├── funciones_MDS_DB.R      # Distance, MDS, stability and robustness functions
-├── german.data             # UCI dataset
-├── fits_gower.rds          # Fitted DB-GLMs (Gower)
-├── fits_relms.rds          # Fitted DB-GLMs (RelMS)
-├── figures/                # Figures produced by both scripts
-└── reports/                # Full written reports (PDF)
+├── part1_PCA/
+│   ├── task1_code.R
+│   ├── figures_part1/
+│   └── task1_multivariate_analysis_Carmen_Estevez_Carlos_Porter.pdf
+├── part2_MDS_DB/
+│   ├── task2_code.R
+│   ├── funciones_MDS_DB.R      # Distance, MDS, stability and robustness functions
+│   ├── fits_gower.rds          # Fitted DB-GLMs (Gower)
+│   ├── fits_relms.rds          # Fitted DB-GLMs (RelMS)
+│   ├── figures_part2/
+│   └── task_2_multivariate_analysis_Carlos_Porter_Carmen_Estevez.pdf
+├── german.data                 # UCI dataset
+└── README.md
 ```
 
-Full reports: [Part 1](reports/part1_pca.pdf) · [Part 2](reports/part2_mds_dbglm.pdf)
+Full reports: [Part 1](part1_PCA/task1_multivariate_analysis_Carmen_Estevez_Carlos_Porter.pdf) · [Part 2](part2_MDS_DB/task_2_multivariate_analysis_Carlos_Porter_Carmen_Estevez.pdf)
 
 ## How to run
 
@@ -80,9 +85,9 @@ The current `dbstats` release requires R 4.5 or later.
 install.packages(c("ggplot2", "dplyr", "tidyr", "patchwork",
                    "ggrepel", "GGally", "dbstats"))
 
-# Set the repository root as the working directory
-source("task1_code.R")
-source("task2_code.R")
+# Starting from the repository root
+setwd("part1_PCA");       source("task1_code.R")
+setwd("../part2_MDS_DB"); source("task2_code.R")
 ```
 
 Part 2 takes several minutes because of the jackknife. If the `.rds` files are missing, the models are fitted again, which can take about an hour on a single core.
